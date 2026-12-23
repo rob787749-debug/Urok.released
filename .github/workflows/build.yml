@@ -12,11 +12,18 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout project
+      - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Extract Android project ZIP
+        run: |
+          test -f UROK-4.0-ALPHA4-FIXED-PROJECT.zip
+          unzip -o UROK-4.0-ALPHA4-FIXED-PROJECT.zip -d .
+          test -f settings.gradle.kts
+          test -f gradle/wrapper/gradle-wrapper.properties
+
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
